@@ -1,0 +1,9 @@
+backend/application.properties.backup
+
+# Local configuration files
+.env
+.env.*
+!.env.example
+
+# Backup files
+*.backup
