@@ -1,6 +1,16 @@
 pipeline {
     agent any
 
+    triggers {
+        GenericTrigger(
+            causeString: 'GitHub push detected - Pipeline triggered automatically',
+            tokenCredentialId: 'github-webhook-token',
+            printContributedVariables: false,
+            printPostContent: false,
+            silentResponse: true
+        )
+    }
+
     tools {
         jdk 'JAVA_HOME'
         maven 'M2_HOME'
